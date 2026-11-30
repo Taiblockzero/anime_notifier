@@ -130,7 +130,7 @@ void AnimeJob::onDbNotificationFinished() {
         return;
     }
 
-    // PostgREST returns true or false
+    // Supabase PostgREST returns true or false
     const QByteArray response = reply->readAll().trimmed();
     if (response == "true") {
         qInfo().noquote() << jobTag() << "Notification queued and last_notified_at updated.";
