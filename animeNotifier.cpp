@@ -329,9 +329,13 @@ void AnimeNotifier::processNextSearch() {
             << (currentRecord.lastNotifiedAt.isNull() ? "Never" : currentRecord.lastNotifiedAt.toString());
 
     // run Anime Job
+    auto *job = new AnimeJob(manager_, currentRecord, supabaseUrl_, supabaseKey_, this);
+    connect(job, &AnimeJob::finished, this, [this, job]() {
+        job->deleteLater();
+        processNextSearch();
+    });
 
-    // TODO: Perform scrape/match check here.
-    // Call processNextSearch() when this item finishes.
+    job->start();
 }
 
 } // namespace notifier

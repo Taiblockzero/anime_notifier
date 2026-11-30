@@ -16,7 +16,7 @@ struct SearchRecord {
     QDateTime lastNotifiedAt;
 };
 
-static SearchRecord fromJson(const QJsonObject &json) {
+inline SearchRecord fromJson(const QJsonObject &json) {
     SearchRecord res;
     res.searchId = json.value("search_id").toInteger();
     res.search = json.value("search").toString();
@@ -28,6 +28,8 @@ static SearchRecord fromJson(const QJsonObject &json) {
     if (!lastNotifiedVal.isNull() && !lastNotifiedVal.isUndefined()) {
         res.lastNotifiedAt = QDateTime::fromString(lastNotifiedVal.toString(), Qt::ISODateWithMs);
     }
+
+    return res;
 }
 
 } // namespace db

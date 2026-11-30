@@ -13,7 +13,6 @@
 
 #include "broadcastUtils.h"
 #include "configUtils.h"
-#include "persistentNotificationHistory.h"
 #include "searchChecker.h"
 #include "searchRecord.h"
 
@@ -86,7 +85,6 @@ class AnimeNotifier : public QObject {
     void start();
 
   private slots:
-    void runNextJob();
     void onSearchesRetrieved(const QJsonArray &supabaseSearches);
     void processNextSearch();
 
