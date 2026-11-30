@@ -102,14 +102,8 @@ void AnimeJob::onDetailFinished() {
     }
 
     // Send notification that anime episode is up
-    qInfo().noquote() << jobTag() << "Episode is ready! Sending push notification...";
-    bool requestedNotification = communicateNotificationIsReady();
-
-    if (!requestedNotification) {
-        qWarning().noquote() << jobTag() << "Failed to dispatch push notification request.";
-        finishJob();
-        return;
-    }
+    qInfo().noquote() << jobTag() << "Episode is ready! Queueing notification in Supabase...";
+    queueDatabaseNotification();
 
     // Update latest notification sent date in persistent settings
     hist_.setLatestDate(malId_, notificationTime_.date());

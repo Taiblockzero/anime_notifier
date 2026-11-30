@@ -44,7 +44,6 @@ class AnimeJob : public QObject {
     void calculateLocalNotificationTime();
     /* Change notification sending time to Now if testing mode is on */
     void changeTestingModeNotifTime();
-    bool communicateNotificationIsReady();
     void finishJob();
     /* Check if notification has been sent today already */
     bool notificationAlreadySentToday() const;
