@@ -53,7 +53,6 @@ class AnimeJob : public QObject {
 
   private:
     QNetworkAccessManager &manager_;
-    cfg::persistentNotificationHistory hist_;
     QString username_;
     QString search_;
 

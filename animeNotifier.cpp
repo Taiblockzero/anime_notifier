@@ -105,9 +105,6 @@ void AnimeJob::onDetailFinished() {
     qInfo().noquote() << jobTag() << "Episode is ready! Queueing notification in Supabase...";
     queueDatabaseNotification();
 
-    // Update latest notification sent date in persistent settings
-    hist_.setLatestDate(malId_, notificationTime_.date());
-
     detailReply_->deleteLater();
     detailReply_ = nullptr;
 }
@@ -217,7 +214,12 @@ bool AnimeJob::notificationAlreadySentToday() const {
     if (testingMode_)
         return false;
 
-    if (hist_.getLatestDate(malId_) == notificationTime_.date())
+    if (!searchRec_.lastNotifiedAt.isValid())
+        return false;
+
+    const QDate lastNotifiedDateUTC = searchRec_.lastNotifiedAt.toUTC().date();
+    const QDate todayDateUTC = QDateTime::currentDateTimeUtc().date();
+    if (lastNotifiedDateUTC == todayDateUTC)
         return true;
     return false;
 }

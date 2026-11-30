@@ -13,7 +13,6 @@ SOURCES += \
         configUtils.cpp \
         logging.cpp \
         main.cpp \
-        persistentNotificationHistory.cpp \
         searchChecker.cpp
 
 # Default rules for deployment.
@@ -26,6 +25,5 @@ HEADERS += \
     broadcastUtils.h \
     configUtils.h \
     logging.h \
-    persistentNotificationHistory.h \
     searchChecker.h \
     searchRecord.h
