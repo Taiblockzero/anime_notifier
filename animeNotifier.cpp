@@ -204,35 +204,6 @@ void AnimeJob::changeTestingModeNotifTime() {
                                 .arg(notificationTime_.toString("yyyy-MM-dd HH:mm:ss"));
 }
 
-bool AnimeJob::communicateNotificationIsReady() {
-    broadcastUtils::PushNotification notification{.type = broadcastUtils::PushTypes::note,
-                                                  .title = "'" + animeTitle_ + "' new episode released",
-                                                  .body = "'" + animeTitle_ +
-                                                          "' newest episode has broadcasted and is ready to watch"};
-
-    QNetworkReply *pushbulletReply = broadcastUtils::sendPushNotification(pushbulletToken_, manager_, notification);
-
-    if (nullptr == pushbulletReply) {
-        qWarning().noquote() << jobTag() << "Failed to initialize Pushbullet request (empty token or invalid request).";
-        return false;
-    }
-
-    qDebug().noquote() << jobTag() << "Dispatched Pushbullet notification request.";
-
-    QObject::connect(pushbulletReply, &QNetworkReply::finished, [this, pushbulletReply]() {
-        if (pushbulletReply->error() == QNetworkReply::NoError) {
-            qInfo().noquote() << jobTag() << "Pushbullet notification delivered successfully.";
-        } else {
-            qWarning().noquote() << jobTag() << "Pushbullet notification failed:" << pushbulletReply->errorString();
-        }
-
-        pushbulletReply->deleteLater();
-        emit finished();
-    });
-
-    return true;
-}
-
 void AnimeJob::finishJob() {
     if (searchReply_) {
         searchReply_->deleteLater();

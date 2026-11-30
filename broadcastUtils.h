@@ -26,9 +26,4 @@ int weekdayNumFromName(const QString &weekdayName);
 // Check if qdatetime is today
 bool isToday(const QDateTime &datetime);
 
-// Send push notification to phone
-// Sends request to pushbullet and returns reply for caller to handle
-QNetworkReply *sendPushNotification(const QString &pushbulletToken, QNetworkAccessManager &manager,
-                                    const PushNotification &notification);
-
 } // namespace broadcastUtils
